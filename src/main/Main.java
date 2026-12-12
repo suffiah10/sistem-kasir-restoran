@@ -1,19 +1,29 @@
+
 package main;
 
-import config.Koneksi;
-import java.sql.Connection;
-import java.sql.SQLException;
+import view.LoginFrame;
+
+import javax.swing.*;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        try (Connection conn = Koneksi.getConnection()) {
-            System.out.println("Koneksi database berhasil!");
-        } catch (SQLException e) {
-            System.out.println("Koneksi database gagal!");
-            System.out.println(e.getMessage());
-        }
+        SwingUtilities.invokeLater(() -> {
+
+            try {
+
+                UIManager.setLookAndFeel(
+                        UIManager
+                                .getCrossPlatformLookAndFeelClassName());
+
+            } catch (Exception e) {
+
+                System.out.println(
+                        "Menggunakan tampilan bawaan Java");
+            }
+
+            new LoginFrame().setVisible(true);
+        });
     }
 }
-
