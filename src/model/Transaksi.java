@@ -39,6 +39,10 @@ public class Transaksi {
         return idTransaksi;
     }
 
+    public void setIdTransaksi(int idTransaksi) {
+        this.idTransaksi = idTransaksi;
+    }
+
     public Kasir getKasir() {
         return kasir;
     }
