@@ -17,6 +17,7 @@ import java.util.List;
 
 public class HalamanAplikasi {
 
+
     public static void daftarHalaman(
             DashboardFrame frame, User user) {
 
@@ -45,21 +46,22 @@ public class HalamanAplikasi {
                 () -> new MenuPanel(false));
 
         frame.tambahHalaman("Riwayat Transaksi",
-                () -> belumTersedia("Riwayat Transaksi"));
+                () -> new RiwayatPanel());
 
         frame.tambahHalaman("Menu Terlaris",
-                () -> belumTersedia("Menu Terlaris"));
+                () -> new MenuTerlarisPanel());
 
         if (user instanceof Admin ||
                 user instanceof Manajer) {
 
             frame.tambahHalaman("Laporan Penjualan",
-                    () -> belumTersedia("Laporan Penjualan"));
+                    () -> new LaporanPanel());
 
             frame.tambahHalaman("Moving Average",
-                    () -> belumTersedia("Moving Average"));
+                    () -> new MovingAveragePanel());
         }
     }
+
 
 
     private static JPanel dashboard(User user) {
