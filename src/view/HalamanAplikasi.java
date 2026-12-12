@@ -35,10 +35,10 @@ public class HalamanAplikasi {
         if (user instanceof Kasir) {
 
             frame.tambahHalaman("Buat Transaksi",
-                    () -> belumTersedia("Buat Transaksi"));
+                    () -> new TransaksiPanel((Kasir) user));
 
             frame.tambahHalaman("Antrean Pesanan",
-                    () -> belumTersedia("Antrean Pesanan"));
+                    () -> new AntreanPanel());
         }
 
         frame.tambahHalaman("Daftar Menu",
