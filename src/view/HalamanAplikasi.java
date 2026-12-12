@@ -26,10 +26,10 @@ public class HalamanAplikasi {
         if (user instanceof Admin) {
 
             frame.tambahHalaman("Kelola Menu",
-                    () -> belumTersedia("Kelola Menu"));
+                    () -> new MenuPanel(true));
 
             frame.tambahHalaman("Kelola Akun",
-                    () -> belumTersedia("Kelola Akun"));
+                    () -> new AkunPanel(user));
         }
 
         if (user instanceof Kasir) {
@@ -42,7 +42,7 @@ public class HalamanAplikasi {
         }
 
         frame.tambahHalaman("Daftar Menu",
-                () -> belumTersedia("Daftar Menu"));
+                () -> new MenuPanel(false));
 
         frame.tambahHalaman("Riwayat Transaksi",
                 () -> belumTersedia("Riwayat Transaksi"));
@@ -60,6 +60,7 @@ public class HalamanAplikasi {
                     () -> belumTersedia("Moving Average"));
         }
     }
+
 
     private static JPanel dashboard(User user) {
 
@@ -130,6 +131,8 @@ public class HalamanAplikasi {
 
             statistik.setOpaque(false);
 
+            statistik.setAlignmentX(Component.LEFT_ALIGNMENT);
+
             statistik.setMaximumSize(
                     new Dimension(Integer.MAX_VALUE, 110));
 
@@ -171,6 +174,8 @@ public class HalamanAplikasi {
         JPanel informasi = new JPanel();
 
         informasi.setBackground(Color.WHITE);
+
+        informasi.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         informasi.setBorder(
                 BorderFactory.createEmptyBorder(
