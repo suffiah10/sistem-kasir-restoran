@@ -35,6 +35,31 @@ public class Transaksi {
         this.daftarDetail = new ArrayList<>();
     }
 
+
+    public Transaksi(int idTransaksi, Kasir kasir,
+                     String kodeTransaksi, int nomorAntrean,
+                     LocalDateTime waktuTransaksi,
+                     LocalDateTime waktuPembayaran,
+                     double totalHarga, double jumlahBayar,
+                     double kembalian, String statusPembayaran,
+                     String statusPesanan,
+                     List<DetailTransaksi> daftarDetail) {
+
+        this.idTransaksi = idTransaksi;
+        this.kasir = kasir;
+        this.kodeTransaksi = kodeTransaksi;
+        this.nomorAntrean = nomorAntrean;
+        this.waktuTransaksi = waktuTransaksi;
+        this.waktuPembayaran = waktuPembayaran;
+        this.totalHarga = totalHarga;
+        this.jumlahBayar = jumlahBayar;
+        this.kembalian = kembalian;
+        this.statusPembayaran = statusPembayaran;
+        this.statusPesanan = statusPesanan;
+        this.daftarDetail = new ArrayList<>(daftarDetail);
+    }
+
+
     public int getIdTransaksi() {
         return idTransaksi;
     }

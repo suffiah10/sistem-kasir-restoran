@@ -3,6 +3,7 @@ package model;
 
 import java.util.Queue;
 import java.util.LinkedList;
+import java.util.List;
 
 public class AntreanPesanan {
 
@@ -12,6 +13,31 @@ public class AntreanPesanan {
     public AntreanPesanan() {
         antrean = new LinkedList<>();
     }
+
+    public void muatAntrean(List<Transaksi> daftar) {
+
+        antrean.clear();
+        pesananDiproses = null;
+
+        for (Transaksi transaksi : daftar) {
+
+            if (transaksi.getStatusPesanan().equals("menunggu")) {
+
+                antrean.offer(transaksi);
+
+            } else if (transaksi.getStatusPesanan()
+                    .equals("diproses")) {
+
+                if (pesananDiproses != null) {
+                    throw new IllegalStateException(
+                            "Terdapat lebih dari satu pesanan diproses");
+                }
+
+                pesananDiproses = transaksi;
+            }
+        }
+    }
+
 
     public void tambahAntrean(Transaksi transaksi) {
 
@@ -34,6 +60,10 @@ public class AntreanPesanan {
         }
 
         antrean.offer(transaksi);
+    }
+
+    public Transaksi lihatPesananBerikutnya() {
+        return antrean.peek();
     }
 
     public Transaksi ambilAntrean() {

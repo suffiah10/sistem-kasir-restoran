@@ -22,6 +22,23 @@ public class DetailTransaksi {
         this.subtotal = hitungSubtotal();
     }
 
+
+    public DetailTransaksi(int idDetail, Menu menu,
+                           int jumlah, double hargaSatuan) {
+
+        if (jumlah <= 0) {
+            throw new IllegalArgumentException(
+                    "Jumlah harus lebih dari 0");
+        }
+
+        this.idDetail = idDetail;
+        this.menu = menu;
+        this.jumlah = jumlah;
+        this.hargaSatuan = hargaSatuan;
+        this.subtotal = hitungSubtotal();
+    }
+
+
     public int getIdDetail() {
         return idDetail;
     }

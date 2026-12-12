@@ -4,6 +4,11 @@ package dao;
 import config.Koneksi;
 import model.Transaksi;
 import model.DetailTransaksi;
+import model.Kasir;
+import model.Menu;
+import model.KategoriMenu;
+import java.util.ArrayList;
+import java.util.List;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -186,4 +191,118 @@ public class TransaksiDAO {
 
         return 1;
     }
+
+
+    private List<DetailTransaksi> getDetailTransaksi(
+            Connection conn, int idTransaksi)
+            throws SQLException {
+
+        List<DetailTransaksi> daftar = new ArrayList<>();
+
+        String sql = "SELECT d.*, m.nama_menu, m.harga, " +
+                "m.status_tersedia, m.status_aktif, " +
+                "k.id_kategori, k.nama_kategori " +
+                "FROM detail_transaksi d " +
+                "JOIN menu m ON d.id_menu = m.id_menu " +
+                "JOIN kategori_menu k " +
+                "ON m.id_kategori = k.id_kategori " +
+                "WHERE d.id_transaksi = ? " +
+                "ORDER BY d.id_detail";
+
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, idTransaksi);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    KategoriMenu kategori = new KategoriMenu(
+                            rs.getInt("id_kategori"),
+                            rs.getString("nama_kategori")
+                    );
+
+                    Menu menu = new Menu(
+                            rs.getString("id_menu"),
+                            kategori,
+                            rs.getString("nama_menu"),
+                            rs.getDouble("harga"),
+                            rs.getBoolean("status_tersedia"),
+                            rs.getBoolean("status_aktif")
+                    );
+
+                    DetailTransaksi detail = new DetailTransaksi(
+                            rs.getInt("id_detail"),
+                            menu,
+                            rs.getInt("jumlah"),
+                            rs.getDouble("harga_satuan")
+                    );
+
+                    daftar.add(detail);
+                }
+            }
+        }
+
+        return daftar;
+    }
+
+
+    public List<Transaksi> getAntreanAktif()
+            throws SQLException {
+
+        List<Transaksi> daftar = new ArrayList<>();
+
+        String sql = "SELECT t.*, u.nama, u.username, " +
+                "u.password_hash, u.status_aktif " +
+                "FROM transaksi t " +
+                "JOIN users u ON t.id_user = u.id_user " +
+                "WHERE t.status_pembayaran = 'lunas' " +
+                "AND t.status_pesanan IN ('menunggu', 'diproses') " +
+                "ORDER BY t.waktu_transaksi ASC, " +
+                "t.id_transaksi ASC";
+
+        try (Connection conn = Koneksi.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+
+                Kasir kasir = new Kasir(
+                        rs.getInt("id_user"),
+                        rs.getString("nama"),
+                        rs.getString("username"),
+                        rs.getString("password_hash"),
+                        rs.getBoolean("status_aktif")
+                );
+
+                int idTransaksi = rs.getInt("id_transaksi");
+
+                List<DetailTransaksi> detail =
+                        getDetailTransaksi(conn, idTransaksi);
+
+                Transaksi transaksi = new Transaksi(
+                        idTransaksi,
+                        kasir,
+                        rs.getString("kode_transaksi"),
+                        rs.getInt("nomor_antrean"),
+                        rs.getTimestamp("waktu_transaksi")
+                                .toLocalDateTime(),
+                        rs.getTimestamp("waktu_pembayaran")
+                                .toLocalDateTime(),
+                        rs.getDouble("total_harga"),
+                        rs.getDouble("jumlah_bayar"),
+                        rs.getDouble("kembalian"),
+                        rs.getString("status_pembayaran"),
+                        rs.getString("status_pesanan"),
+                        detail
+                );
+
+                daftar.add(transaksi);
+            }
+        }
+
+        return daftar;
+    }
+
+
 }
